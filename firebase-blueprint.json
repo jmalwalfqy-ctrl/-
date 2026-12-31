@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing role and contact PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["buyer", "merchant", "owner"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "preferredLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "preferredTheme": { "type": "string", "enum": ["light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted marker document for verified platform owner access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Public storefront owned by a merchant. Contains no private admin PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 800 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "logoUrl": { "type": "string", "maxLength": 350000 },
+        "city": { "type": "string", "maxLength": 80 },
+        "publicContactPhone": { "type": "string", "maxLength": 32 },
+        "publicContactWhatsapp": { "type": "string", "maxLength": 32 },
+        "deliveryInfo": { "type": "string", "maxLength": 300 },
+        "isPublished": { "type": "boolean" },
+        "subscriptionStatus": { "type": "string", "enum": ["trial", "active", "expired"] },
+        "subscriptionStartAt": { "type": "string", "format": "date-time" },
+        "subscriptionEndAt": { "type": "string", "format": "date-time" },
+        "productCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "category",
+        "isPublished",
+        "subscriptionStatus",
+        "subscriptionStartAt",
+        "subscriptionEndAt",
+        "productCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product belonging to a store and merchant.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "availability": { "type": "string", "enum": ["in_stock", "out_of_stock"] },
+        "isPublished": { "type": "boolean" },
+        "primaryImageUrl": { "type": "string", "maxLength": 550000 },
+        "imageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "ownerId",
+        "storeName",
+        "name",
+        "description",
+        "price",
+        "currency",
+        "category",
+        "availability",
+        "isPublished",
+        "primaryImageUrl",
+        "imageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductImage": {
+      "title": "ProductImage",
+      "description": "Individual product image document allowing unlimited images per product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageData": { "type": "string", "minLength": 5, "maxLength": 650000 },
+        "isPrimary": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "storeId", "ownerId", "imageData", "isPrimary", "sortOrder", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Buyer shopping cart item scoped under user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 550000 },
+        "quantity": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "storeId", "storeName", "productName", "price", "quantity", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved favorite product scoped under user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 550000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "storeId", "productName", "price", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Store-isolated customer order.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "buyerPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "buyerAddress": { "type": "string", "maxLength": 300 },
+        "contactMethod": { "type": "string", "maxLength": 64 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "merchantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "items": { "type": "array", "description": "Bounded list of up to 50 order line items." },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER"] },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "preparing", "shipped", "delivered", "rejected", "cancelled"]
+        },
+        "notes": { "type": "string", "maxLength": 500 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "buyerId",
+        "buyerName",
+        "buyerPhone",
+        "storeId",
+        "merchantId",
+        "storeName",
+        "items",
+        "totalAmount",
+        "currency",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Store subscription record (2 months free trial then 15,000 YER/month).",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "merchantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "planType": { "type": "string", "enum": ["trial_2m", "monthly_15000"] },
+        "monthlyPriceYer": { "type": "number" },
+        "status": { "type": "string", "enum": ["trial", "active", "expired"] },
+        "startAt": { "type": "string", "format": "date-time" },
+        "endAt": { "type": "string", "format": "date-time" },
+        "renewalCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "merchantId",
+        "storeName",
+        "planType",
+        "monthlyPriceYer",
+        "status",
+        "startAt",
+        "endAt",
+        "renewalCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Merchant bank-transfer payment proof awaiting owner review.",
+      "type": "object",
+      "properties": {
+        "subscriptionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "merchantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "merchantName": { "type": "string", "maxLength": 100 },
+        "methodId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "methodName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "amountYer": { "type": "number" },
+        "referenceNumber": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "proofImageData": { "type": "string", "maxLength": 650000 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "reviewedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "subscriptionId",
+        "storeId",
+        "storeName",
+        "merchantId",
+        "merchantName",
+        "methodId",
+        "methodName",
+        "amountYer",
+        "referenceNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Transfer method configured by the platform owner (Kuraimi, Al-Omqi, Busairi).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "beneficiaryName": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 80 },
+        "instructions": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "beneficiaryName", "accountNumber", "isActive", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Role-scoped user notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientRole": { "type": "string", "enum": ["buyer", "merchant", "owner"] },
+        "type": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 400 },
+        "targetView": { "type": "string", "maxLength": 64 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "recipientRole", "type", "title", "body", "isRead", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration managed by the owner.",
+      "type": "object",
+      "properties": {
+        "platformNameAr": { "type": "string", "maxLength": 100 },
+        "platformNameEn": { "type": "string", "maxLength": 100 },
+        "sloganAr": { "type": "string", "maxLength": 160 },
+        "monthlyFeeYer": { "type": "number" },
+        "trialDays": { "type": "number" },
+        "supportPhone": { "type": "string", "maxLength": 32 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformNameAr", "platformNameEn", "sloganAr", "monthlyFeeYer", "trialDays", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action record.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "previousValue": { "type": "string", "maxLength": 400 },
+        "newValue": { "type": "string", "maxLength": 400 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles and roles (PII restricted to owner or admin)."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Authenticated user's persistent shopping cart items."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Authenticated user's saved favorite products."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted platform owner markers."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Public multi-vendor store records without merchant private PII."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Marketplace product catalog documents."
+    },
+    "/products/{productId}/images/{imageId}": {
+      "schema": { "$ref": "#/entities/ProductImage" },
+      "description": "Unlimited product image gallery subcollection."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated per store and merchant."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Store subscriptions (2-month free trial then 15,000 YER/month)."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Merchant transfer proof records reviewed by platform owner."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Payment transfer accounts configured by platform owner."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Role-scoped notifications for buyers, merchants, and owner."
+    },
+    "/platformSettings/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform global settings managed by owner."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable owner administrative audit trail."
+    }
+  }
+}

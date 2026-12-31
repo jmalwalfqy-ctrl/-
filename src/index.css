@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================================
+   SAMRANDA MARKET (سمرندا ماركت) — Official Visual Identity Tokens
+   Reusable across all future application pages (Light / Dark, RTL / LTR).
+   ========================================================================= */
+
+:root {
+  /* Core Surfaces (60% Dominant Neutral Canvas + 30% Structural Surfaces) */
+  --surface-canvas: #faf9fd;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2eff8;
+  --surface-elevated: #ffffff;
+  --surface-inverse: #1b1429;
+
+  /* Borders & Dividers */
+  --border-subtle: #e6e0f0;
+  --border-strong: #cfc4e3;
+  --border-focus: #6422c8;
+
+  /* Typography Ink */
+  --ink-primary: #1b1429;
+  --ink-secondary: #514766;
+  --ink-muted: #706587;
+  --ink-on-brand: #ffffff;
+  --ink-on-gold: #260d4d;
+
+  /* Brand Primary — Royal Purple */
+  --brand-primary: #6422c8;
+  --brand-primary-hover: #5219a8;
+  --brand-primary-active: #411484;
+  --brand-soft: #f1ebfc;
+  --brand-soft-border: #d9c8f7;
+  --brand-text: #5219a8;
+
+  /* Secondary Brand Accents — Gold, Sun Yellow & Tangerine Orange */
+  --accent-yellow: #facc15;
+  --accent-yellow-hover: #eab308;
+  --accent-gold: #d99706;
+  --accent-gold-soft: #fef9c3;
+  --accent-orange: #f97316;
+  --accent-orange-hover: #ea580c;
+  --accent-orange-soft: #ffedd5;
+
+  /* Semantic States (Always paired with explicit label + icon) */
+  --state-success: #15803d;
+  --state-success-bg: #ecfdf3;
+  --state-warning: #b45309;
+  --state-warning-bg: #fffbeb;
+  --state-danger: #c81e1e;
+  --state-danger-bg: #fef2f2;
+  --state-info: #5b21b6;
+  --state-info-bg: #f5f3ff;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(27, 20, 41, 0.04), 0 4px 16px rgba(100, 34, 200, 0.05);
+  --shadow-elevated: 0 10px 30px rgba(27, 20, 41, 0.08), 0 2px 8px rgba(100, 34, 200, 0.06);
+  --shadow-brand: 0 8px 20px rgba(100, 34, 200, 0.28);
+}
+
+.dark {
+  /* Core Surfaces — Deep Violet-Obsidian */
+  --surface-canvas: #0f0b1a;
+  --surface-card: #181228;
+  --surface-subtle: #221a36;
+  --surface-elevated: #231b38;
+  --surface-inverse: #f7f5fc;
+
+  /* Borders & Dividers */
+  --border-subtle: #2e2447;
+  --border-strong: #463868;
+  --border-focus: #a78bfa;
+
+  /* Typography Ink (Optical compensation for dark backgrounds) */
+  --ink-primary: #f6f4fb;
+  --ink-secondary: #cbc3de;
+  --ink-muted: #a196ba;
+  --ink-on-brand: #ffffff;
+  --ink-on-gold: #1b093d;
+
+  /* Brand Primary — Luminous Royal Violet */
+  --brand-primary: #7c3aed;
+  --brand-primary-hover: #8b5cf6;
+  --brand-primary-active: #6d28d9;
+  --brand-soft: #261844;
+  --brand-soft-border: #463075;
+  --brand-text: #c4b5fd;
+
+  /* Secondary Brand Accents */
+  --accent-yellow: #fde047;
+  --accent-yellow-hover: #facc15;
+  --accent-gold: #f59e0b;
+  --accent-gold-soft: #33270a;
+  --accent-orange: #fb923c;
+  --accent-orange-hover: #f97316;
+  --accent-orange-soft: #381e0c;
+
+  /* Semantic States */
+  --state-success: #4ade80;
+  --state-success-bg: #0f291c;
+  --state-warning: #fbbf24;
+  --state-warning-bg: #2e220a;
+  --state-danger: #f87171;
+  --state-danger-bg: #321215;
+  --state-info: #c4b5fd;
+  --state-info-bg: #24193f;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(124, 58, 237, 0.16);
+  --shadow-brand: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+@theme {
+  /* Fonts */
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Primary Purple Scale */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #7c3aed;
+  --color-brand-600: #6422c8;
+  --color-brand-700: #5219a8;
+  --color-brand-800: #411484;
+  --color-brand-900: #2e1065;
+  --color-brand-950: #1b093d;
+
+  /* Supporting Gold / Yellow / Orange Scale */
+  --color-gold-50: #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04;
+  --color-gold-700: #a16207;
+
+  --color-amber-brand-400: #fbbf24;
+  --color-amber-brand-500: #f59e0b;
+  --color-amber-brand-600: #d97706;
+
+  --color-orange-brand-50: #fff7ed;
+  --color-orange-brand-100: #ffedd5;
+  --color-orange-brand-400: #fb923c;
+  --color-orange-brand-500: #f97316;
+  --color-orange-brand-600: #ea580c;
+  --color-orange-brand-700: #c2410c;
+
+  /* Semantic Mapped Colors */
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-edge: var(--border-subtle);
+  --color-edge-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-soft: var(--brand-soft);
+  --color-primary-soft-border: var(--brand-soft-border);
+  --color-primary-text: var(--brand-text);
+  --color-on-brand: var(--ink-on-brand);
+  --color-on-gold: var(--ink-on-gold);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-hero-surface {
+  background: linear-gradient(90deg, #3c1e7e 0%, #4b2099 28%, #5e22bf 56%, #5920b9 100%);
+}
+
+.dark .brand-hero-surface {
+  background: linear-gradient(90deg, #2d1564 0%, #421c8a 30%, #5520ad 62%, #4a1c99 100%);
+}
+
+.hero-mask-woman {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 18%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent 0%, black 18%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+  mask-composite: intersect;
+}
+
+.hero-mask-cart {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, black 16%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
+  mask-composite: intersect;
+}
+
+.brand-bag-gradient {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 40%, #f97316 68%, #6422c8 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

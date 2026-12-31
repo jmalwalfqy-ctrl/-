@@ -1,0 +1,6 @@
+{
+  "name": "سمرندا ماركت | SAMRANDA MARKET",
+  "description": "الهوية البصرية الرسمية ونظام التصميم القابل لإعادة الاستخدام لتطبيق سمرندا ماركت — كل التجارة في مكان واحد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
